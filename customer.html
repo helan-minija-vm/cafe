@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f3eb">
+  <title>Discover the menu | Brew Haven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="customer-page" data-page="customer">
+  <header class="customer-nav">
+    <a class="brand" href="customer.html"><span class="brand-mark">B</span><span>Brew Haven</span></a>
+    <nav class="customer-nav-right" aria-label="Customer navigation">
+      <a href="#menu">Menu</a><a href="#my-orders">My orders</a>
+      <span class="customer-greeting">Hi, <strong id="customer-name">there</strong></span>
+      <button class="button button-outline logout-button" type="button">Log out</button>
+    </nav>
+  </header>
+  <main class="customer-main">
+    <section class="customer-hero">
+      <div><p class="eyebrow">YOUR TABLE IS WAITING</p><h1>Make today a<br><em>little cozier.</em></h1><p>Thoughtful brews and lovely little bites, made fresh for you.</p><a class="button button-primary" href="#menu">Explore the menu <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-art" role="img" aria-label="A freshly poured cup of coffee"><span class="hero-art-label">GOOD DAYS<br>START HERE</span><span class="hero-sun"></span></div>
+    </section>
+
+    <section id="menu" class="customer-section">
+      <div class="section-heading customer-menu-heading"><div><p class="eyebrow">MADE WITH A LITTLE EXTRA LOVE</p><h2>Find your favorite</h2></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="menu-search" type="search" placeholder="Search the menu..." aria-label="Search menu"></label>
+      </div>
+      <div id="category-filters" class="category-filters" aria-label="Filter menu by category"></div>
+      <div id="customer-menu" class="customer-menu-grid"></div>
+      <p id="customer-menu-empty" class="empty-state hidden">Nothing on the menu matches that search. Try another?</p>
+    </section>
+
+    <section class="customer-bottom-grid">
+      <section class="cart-panel">
+        <div class="section-heading"><div><p class="eyebrow">THE GOOD STUFF</p><h2>Your bag <span id="cart-count" class="count-pill">0</span></h2></div></div>
+        <div id="cart-items"></div>
+        <p id="cart-empty" class="cart-empty">Your bag is looking a little lonely. Add something delicious!</p>
+        <div class="cart-total"><span>Total</span><strong id="cart-total">₹0</strong></div>
+        <button id="place-order" class="button button-primary button-full" type="button" disabled>Place order</button>
+        <p id="order-message" class="success-message" role="status" aria-live="polite"></p>
+      </section>
+      <section id="my-orders" class="my-orders-panel">
+        <div class="section-heading"><div><p class="eyebrow">FRESHLY MADE FOR YOU</p><h2>My orders</h2></div></div>
+        <div id="customer-orders"></div>
+        <p id="customer-orders-empty" class="empty-state">No orders just yet. Your next favorite is waiting.</p>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer"><span class="brand-mark">B</span><span>Brew Haven · Take your time. Stay a while.</span></footer>
+</body>
+</html>

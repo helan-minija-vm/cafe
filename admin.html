@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f3eb">
+  <title>Admin dashboard | Brew Haven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="dashboard-page" data-page="admin">
+  <div class="admin-shell">
+    <aside class="sidebar">
+      <a class="brand" href="admin.html"><span class="brand-mark">B</span><span>Brew Haven</span></a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Admin navigation">
+        <a class="side-link active" href="#overview" data-section-link="overview"><span>◫</span>Overview</a>
+        <a class="side-link" href="#menu-management" data-section-link="menu-management"><span>☕</span>Menu Management</a>
+        <a class="side-link" href="#orders" data-section-link="orders"><span>▤</span>Orders</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-chip"><span class="avatar">A</span><span><strong>Brew Admin</strong><small>Administrator</small></span></div>
+        <button class="side-link logout-button" type="button"><span>↪</span>Log out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="page-header">
+        <div><p class="eyebrow">SUNDAY, EVERY DAY</p><h1>Good to see you, Admin</h1><p class="muted">Here’s what’s happening at your cafe today.</p></div>
+        <a class="button button-primary" href="#menu-management">＋ Add menu item</a>
+      </header>
+      <section id="overview" class="dashboard-section">
+        <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Overview</h2></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">▤</span><p>Total orders</p><strong id="total-orders">0</strong><small>All time</small></article>
+          <article class="stat-card"><span class="stat-icon">₹</span><p>Total revenue</p><strong id="total-revenue">₹0</strong><small>Completed orders</small></article>
+          <article class="stat-card"><span class="stat-icon">☕</span><p>Menu items</p><strong id="menu-count">0</strong><small>Available to customers</small></article>
+        </div>
+      </section>
+
+      <section id="menu-management" class="dashboard-section">
+        <div class="section-heading"><div><p class="eyebrow">YOUR CAFE, YOUR MENU</p><h2>Menu management</h2></div></div>
+        <form id="menu-form" class="menu-form">
+          <input type="hidden" id="menu-item-id">
+          <div class="form-grid">
+            <div class="field"><label for="item-name">Item name</label><input id="item-name" name="name" placeholder="e.g. Honey oat latte" required maxlength="60"></div>
+            <div class="field"><label for="item-price">Price (₹)</label><input id="item-price" name="price" type="number" min="0.01" step="0.01" placeholder="150" required></div>
+            <div class="field"><label for="item-category">Category</label><select id="item-category" name="category" required><option value="Coffee">Coffee</option><option value="Tea">Tea</option><option value="Snacks">Snacks</option><option value="Desserts">Desserts</option></select></div>
+            <div class="field"><label for="item-image">Image URL</label><input id="item-image" name="image" type="url" placeholder="https://example.com/image.jpg"></div>
+          </div>
+          <div class="form-actions"><button class="button button-primary" id="save-menu-item" type="submit">Add item</button><button class="button button-quiet hidden" id="cancel-edit" type="button">Cancel edit</button></div>
+        </form>
+        <div id="admin-menu-list" class="admin-menu-list"></div>
+      </section>
+
+      <section id="orders" class="dashboard-section">
+        <div class="section-heading"><div><p class="eyebrow">FRESH FROM THE COUNTER</p><h2>Recent orders</h2></div></div>
+        <div class="table-wrap">
+          <table class="orders-table">
+            <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody id="admin-orders"></tbody>
+          </table>
+          <p id="admin-orders-empty" class="empty-state hidden">No orders yet. They’ll show up here when customers place an order.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
